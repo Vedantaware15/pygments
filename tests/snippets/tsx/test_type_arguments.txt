@@ -1,0 +1,109 @@
+---input---
+const colors: Record<Status, 'error' | 'ok'> = init;
+const [names, setNames] = useState<Map<string, () => void>>(new Map());
+const Card = styled.div<CardProps>`margin: 0`;
+const same = <T,>(x: T) => x;
+
+---tokens---
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'colors'      Name.Other
+':'           Operator
+' '           Text.Whitespace
+'Record'      Keyword.Type
+'<'           Operator
+'Status'      Name.Other
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'error'       Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'ok'          Literal.String.Single
+"'"           Literal.String.Single
+'>'           Operator
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'init'        Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'['           Punctuation
+'names'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'setNames'    Name.Other
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'useState'    Name.Other
+'<'           Operator
+'Map'         Name.Builtin
+'<'           Operator
+'string'      Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'void'        Operator.Word
+'>>'          Operator
+'('           Punctuation
+'new'         Operator.Word
+' '           Text.Whitespace
+'Map'         Name.Builtin
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'Card'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'styled'      Name.Other
+'.'           Punctuation
+'div'         Name.Other
+'<'           Operator
+'CardProps'   Name.Other
+'>'           Operator
+'`'           Literal.String.Backtick
+'margin: 0'   Literal.String.Backtick
+'`'           Literal.String.Backtick
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'same'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name.Other
+','           Punctuation
+'>'           Operator
+'('           Punctuation
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'T'           Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'x'           Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace

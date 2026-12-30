@@ -92,9 +92,35 @@ class TsxLexer(TypeScriptLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
+    # In type arguments, a ``>`` ends an argument list unless it is part of an
+    # arrow; lists can be nested two levels deep.
+    _type_args = r"(?:[^<>=]|=>|=(?!>))*"
+    for _ in range(2):
+        _type_args = rf"(?:[^<>=]|=>|=(?!>)|<{_type_args}>)*"
+
     # Use same tokens as `TypescriptLexer`, but with tags and attributes support
     tokens = {
         "root": [
+            # A ``<`` right after a name opens type arguments, not a tag, if
+            # the matching ``>`` is followed by what can follow a type.  Text
+            # can touch a tag too, as in ``one<br/>two`` or ``a<b>c</b>``:
+            # leave out tags that close themselves, have attributes, or have a
+            # lowercase name other than a predefined type.  Predefined types:
+            # https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+            (
+                (r"(?<=[\w$])<(?=\w)"
+                 r"(?!(?!(?:any|bigint|boolean|never|null|number|object|string|"
+                 r"symbol|undefined|unknown|void)>)[a-z][\w.-]*>"
+                 r"|[\w.-]+\s+[\w-]+=[\"'{]"
+                 r"|[^<>]*/>)"
+                 rf"(?={_type_args}>"
+                 r"[ \t]*(?:[](){}\[.,;:=|&?>`]|$|(?:as|extends|implements|is|satisfies)\b))"),
+                Operator,
+                "slashstartsregex",
+            ),
+            # Type parameters of an arrow function in a .tsx file need a comma or
+            # a constraint, which no tag has there: ``<T,>(x: T) => x``
+            (r"<(?=\w+(?:\s*,|\s+extends\b))", Operator, "slashstartsregex"),
             include("jsx"),
             inherit,
             (r"'", Text),

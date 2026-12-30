@@ -1,0 +1,50 @@
+---input---
+const note = <p>one<br/>two a<b>, c</b> see<Link to="/x">, here</Link></p>;
+
+---tokens---
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'note'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'one'         Name.Other
+'<'           Punctuation
+'br'          Name.Tag
+'/'           Punctuation
+'>'           Punctuation
+'two'         Name.Other
+' '           Text.Whitespace
+'a'           Name.Other
+'<'           Punctuation
+'b'           Name.Tag
+'>'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'c'           Name.Other
+'</'          Punctuation
+'b'           Name.Tag
+'>'           Punctuation
+' '           Text.Whitespace
+'see'         Name.Other
+'<'           Punctuation
+'Link'        Name.Tag
+' '           Text.Whitespace
+'to'          Name.Attribute
+'='           Operator
+'"/x"'        Literal.String
+'>'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'here'        Name.Other
+'</'          Punctuation
+'Link'        Name.Tag
+'>'           Punctuation
+'</'          Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
